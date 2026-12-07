@@ -1,4 +1,7 @@
-﻿using Discount.Application.Protos;
+﻿using AutoMapper;
+using Discount.Application.Protos;
+using Discount.Core.Repositories;
+using Grpc.Core;
 using MediatR;
 using System;
 using System.Collections.Generic;
@@ -16,11 +19,17 @@ namespace Discount.Application.Queries
             ProductName = productName;
         }
     }
-    public class GetDiscountByNameQueryHandler : IRequestHandler<GetDiscountByNameQuery, CouponModel>
+    public class GetDiscountByNameQueryHandler(IDiscountRepository discountRepository,IMapper mapper) 
+        : IRequestHandler<GetDiscountByNameQuery, CouponModel>
     {
-        public Task<CouponModel> Handle(GetDiscountByNameQuery request, CancellationToken cancellationToken)
+        public async Task<CouponModel> Handle(GetDiscountByNameQuery request, CancellationToken cancellationToken)
         {
-            throw new NotImplementedException();
+            var entity = await discountRepository.GetDiscountByName(request.ProductName);
+            if (entity==null)
+            {
+                throw new RpcException(new Status(StatusCode.NotFound, $"Discount Not Found For {request.ProductName}"));
+                mapper.Map<CouponModel>(entity);
+            }
         }
     }
 }

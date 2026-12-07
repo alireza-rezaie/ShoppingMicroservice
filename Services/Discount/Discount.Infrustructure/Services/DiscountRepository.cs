@@ -46,7 +46,7 @@ namespace Discount.Infrustructure.Services
         public async Task<bool> DeleteDiscount(string productId)
         {
             using var connection = new NpgsqlConnection(connectionString);
-            const string sql = "Delete From Coupon Where ProductId = @productName";
+            const string sql = "Delete From Coupon Where ProductId = @productId";
             var affected = await connection.ExecuteAsync(sql, new { ProductId = productId });
             return (affected > 0);
         }

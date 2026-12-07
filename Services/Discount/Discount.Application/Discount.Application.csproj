@@ -12,9 +12,13 @@
 	
 	<ItemGroup>
 		<PackageReference Include="Grpc.AspNetCore" Version="2.85.0" />
-		<PackageReference Include="Grpc.Core" Version="2.46.6" />
 		<PackageReference Include="AutoMapper" Version="17.0.0" />
 		<PackageReference Include="MediatR" Version="14.2.0" />
 	</ItemGroup>
-	
+	<ItemGroup>
+		<Protobuf Include="Protos\discount.proto" GrpcServices="Server" />
+	</ItemGroup>
+	<ItemGroup>
+	  <Folder Include="Commands\" />
+	</ItemGroup>
 </Project>

@@ -21,7 +21,7 @@ namespace Catalog.Api.Controllers
             => Ok(await mediator.Send(new GetProductByIdQuery(id), cancellationToken));
 
         [HttpGet("{name}")]
-        public async Task<ActionResult<IEnumerable<ProductResponse>>> GetProductsByName(string name, CancellationToken cancellationToken)
+        public async Task<ActionResult<ProductResponse>> GetProductsByName(string name, CancellationToken cancellationToken)
             => Ok(await mediator.Send(new GetProductsByNameQuery(name), cancellationToken));
 
         [HttpGet]
