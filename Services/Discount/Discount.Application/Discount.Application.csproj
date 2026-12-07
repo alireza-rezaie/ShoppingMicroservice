@@ -18,7 +18,4 @@
 	<ItemGroup>
 		<Protobuf Include="Protos\discount.proto" GrpcServices="Server" />
 	</ItemGroup>
-	<ItemGroup>
-	  <Folder Include="Commands\" />
-	</ItemGroup>
 </Project>

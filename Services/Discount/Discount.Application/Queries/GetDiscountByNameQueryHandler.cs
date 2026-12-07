@@ -25,11 +25,10 @@ namespace Discount.Application.Queries
         public async Task<CouponModel> Handle(GetDiscountByNameQuery request, CancellationToken cancellationToken)
         {
             var entity = await discountRepository.GetDiscountByName(request.ProductName);
-            if (entity==null)
-            {
+            if (entity == null) 
                 throw new RpcException(new Status(StatusCode.NotFound, $"Discount Not Found For {request.ProductName}"));
-                mapper.Map<CouponModel>(entity);
-            }
+           
+            return mapper.Map<CouponModel>(entity);
         }
     }
 }
