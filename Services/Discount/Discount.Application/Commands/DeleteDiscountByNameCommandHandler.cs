@@ -9,17 +9,17 @@ using System.Threading.Tasks;
 
 namespace Discount.Application.Commands
 {
-    public class DeleteDiscountCommand : IRequest<bool>
+    public class DeleteDiscountByNameCommand : IRequest<bool>
     {
         public string ProductName { get; set; }
-        public DeleteDiscountCommand(string productName)
+        public DeleteDiscountByNameCommand(string productName)
         {
             ProductName = productName;
         }
     }
-    public class DeleteDiscountCommandHandler(IDiscountRepository discountRepository) : IRequestHandler<DeleteDiscountCommand, bool>
+    public class DeleteDiscountByNameCommandHandler(IDiscountRepository discountRepository) : IRequestHandler<DeleteDiscountByNameCommand, bool>
     {
-        public async Task<bool> Handle(DeleteDiscountCommand request, CancellationToken cancellationToken)
+        public async Task<bool> Handle(DeleteDiscountByNameCommand request, CancellationToken cancellationToken)
         {
             return await discountRepository.DeleteDiscountByProductName(request.ProductName);
         }
